@@ -1,0 +1,79 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "Sculpted Elegance in Wood",
+      "description": "A stunningly crafted desk with an avant-garde structure, blending form and function seamlessly. The asymmetrical design and organic curves create a bold statement of sophistication.",
+      "image": "portfolio1.png",
+      "category": "Office Furniture"
+    },
+    {
+      "id": 2,
+      "title": "The Art of Leadership",
+      "description": "A modern executive desk that balances warmth and authority. The fusion of natural wood tones and sleek geometry makes it a centerpiece of refined craftsmanship.",
+      "image": "portfolio1.png",
+      "category": "Executive Desk"
+    },
+    {
+      "id": 3,
+      "title": "Weaving Wood into Art",
+      "description": "A masterful blend of craftsmanship and creativity—this table reimagines woodwork with an interwoven design that plays with depth and dimension.",
+      "image": "portfolio1.png",
+      "category": "Custom Table"
+    },
+    {
+      "id": 4,
+      "title": "A Symphony of Wood and Steel",
+      "description": "Blending organic fluidity with industrial strength, this exquisite sideboard is a true statement of craftsmanship. The sculpted wooden waves flow effortlessly across the surface.",
+      "image": "4.png",
+      "category": "Sideboard"
+    },
+    {
+      "id": 5,
+      "title": "Modern Bathroom Vanities",
+      "description": "Experience the perfect harmony of luxury and functionality. Contemporary bathroom vanities combining sleek design, premium materials, and innovative lighting.",
+      "image": "portfolio3.png",
+      "category": "Bathroom"
+    },
+    {
+      "id": 6,
+      "title": "Luxurious Bathroom Elegance",
+      "description": "A stunning vanity setup featuring a dark marble countertop, floating wooden drawers with gold handles, and a statement gold basin.",
+      "image": "portfolio4.png",
+      "category": "Bathroom"
+    },
+    {
+      "id": 7,
+      "title": "Designed with Passion, Crafted for Life",
+      "description": "Custom bed design with intricate CNC-cut geometric patterns, combining traditional Arabic motifs with modern craftsmanship.",
+      "image": "portfolio5.png",
+      "category": "Bedroom"
+    }
+  ],
+  "articles": [
+    {
+      "id": 1,
+      "title": "The Art of Wood Selection in Furniture Manufacturing",
+      "category": "Craftsmanship",
+      "summary": "Choosing the right wood species is crucial for both aesthetics and durability. Learn how grain patterns, hardness, and natural characteristics influence the final product.",
+      "image": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&h=300&fit=crop",
+      "link": "#"
+    },
+    {
+      "id": 2,
+      "title": "CNC Programming for Complex Furniture Designs",
+      "category": "Technical Guide",
+      "summary": "Modern CNC routers enable intricate geometric patterns and precision cuts. Discover how to optimize tool paths and reduce waste while achieving stunning results.",
+      "image": "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&h=300&fit=crop",
+      "link": "#"
+    },
+    {
+      "id": 3,
+      "title": "Balancing Form and Function in Modern Cabinetry",
+      "category": "Design Innovation",
+      "summary": "The best furniture seamlessly blends aesthetic appeal with practical functionality. Explore how contemporary designers achieve this balance in kitchen and bathroom cabinetry.",
+      "image": "https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=600&h=300&fit=crop",
+      "link": "#"
+    }
+  ]
+}
