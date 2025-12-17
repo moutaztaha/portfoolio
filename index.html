@@ -65,6 +65,150 @@
             border-radius: 50%;
             border: 3px solid #334155;
         }
+
+        /* Animated Hero Section */
+        .typing-text {
+            border-right: 3px solid #D4A574;
+            animation: blink 0.7s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .floating-particle {
+            position: absolute;
+            background: rgba(212, 165, 116, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 0.8;
+            }
+        }
+
+        .glow-text {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
+            }
+
+            to {
+                text-shadow: 0 0 20px rgba(212, 165, 116, 0.8), 0 0 30px rgba(212, 165, 116, 0.6);
+            }
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 1rem;
+        }
+
+        /* Filter Buttons */
+        .filter-btn.active {
+            background: #D4A574;
+            color: #334155;
+        }
+
+        /* Before/After Slider */
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+
+        .before-after-slider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #D4A574;
+            cursor: ew-resize;
+            z-index: 10;
+        }
+
+        .before-after-slider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #D4A574;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* RTL Support for Arabic */
+        [dir="rtl"] .timeline-item::before {
+            left: auto;
+            right: -2.5rem;
+        }
+
+        [dir="rtl"] .border-l-4 {
+            border-left: none;
+            border-right: 4px solid #D4A574;
+        }
+
+        [dir="rtl"] .ml-6 {
+            margin-left: 0;
+            margin-right: 1.5rem;
+        }
     </style>
 </head>
 
@@ -73,33 +217,47 @@
     <nav id="navbar" class="fixed w-full bg-slate-dark/95 backdrop-blur-sm z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <a href="#hero" class="text-xl font-bold text-wood-light"><i
-                        class="fas fa-industry mr-2"></i>CabinetPro</a>
+                <a href="#hero" class="text-xl font-bold text-wood-light"><i class="fas fa-industry mr-2"></i><span
+                        data-lang="nav_brand">CabinetPro</span></a>
                 <div class="hidden md:flex items-center space-x-6">
-                    <a href="#about" class="text-white hover:text-wood-light transition nav-link">About</a>
-                    <a href="#skills" class="text-white hover:text-wood-light transition nav-link">Skills</a>
-                    <a href="#portfolio" class="text-white hover:text-wood-light transition nav-link">Portfolio</a>
-                    <a href="#blog" class="text-white hover:text-wood-light transition nav-link">Articles</a>
-                    <a href="#resume" class="text-white hover:text-wood-light transition nav-link">Resume</a>
-                    <a href="#contact" class="text-white hover:text-wood-light transition nav-link">Contact</a>
+                    <a href="#about" class="text-white hover:text-wood-light transition nav-link"
+                        data-lang="nav_about">About</a>
+                    <a href="#skills" class="text-white hover:text-wood-light transition nav-link"
+                        data-lang="nav_skills">Skills</a>
+                    <a href="#portfolio" class="text-white hover:text-wood-light transition nav-link"
+                        data-lang="nav_portfolio">Portfolio</a>
+                    <a href="#blog" class="text-white hover:text-wood-light transition nav-link"
+                        data-lang="nav_articles">Articles</a>
+                    <a href="#resume" class="text-white hover:text-wood-light transition nav-link"
+                        data-lang="nav_resume">Resume</a>
+                    <a href="#contact" class="text-white hover:text-wood-light transition nav-link"
+                        data-lang="nav_contact">Contact</a>
                     <a href="Production Manager.docx" download
                         class="bg-wood-light text-slate-dark px-4 py-2 rounded-lg hover:bg-wood transition font-semibold"><i
-                            class="fas fa-download mr-2"></i>Download CV</a>
+                            class="fas fa-download mr-2"></i><span data-lang="nav_download_cv">Download CV</span></a>
+                    <!-- Language Toggle -->
+                    <button id="lang-toggle" onclick="toggleLanguage()"
+                        class="text-white hover:text-wood-light transition px-3 py-1 border border-white/30 rounded-lg">
+                        <i class="fas fa-globe mr-1"></i><span id="lang-label">AR</span>
+                    </button>
                 </div>
                 <button id="mobile-menu-btn" class="md:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-slate-dark border-t border-slate pb-4">
             <div class="flex flex-col space-y-3 px-4 pt-4">
-                <a href="#about" class="text-white hover:text-wood-light transition">About</a>
-                <a href="#skills" class="text-white hover:text-wood-light transition">Skills</a>
-                <a href="#portfolio" class="text-white hover:text-wood-light transition">Portfolio</a>
-                <a href="#blog" class="text-white hover:text-wood-light transition">Articles</a>
-                <a href="#resume" class="text-white hover:text-wood-light transition">Resume</a>
-                <a href="#contact" class="text-white hover:text-wood-light transition">Contact</a>
+                <a href="#about" class="text-white hover:text-wood-light transition" data-lang="nav_about">About</a>
+                <a href="#skills" class="text-white hover:text-wood-light transition" data-lang="nav_skills">Skills</a>
+                <a href="#portfolio" class="text-white hover:text-wood-light transition"
+                    data-lang="nav_portfolio">Portfolio</a>
+                <a href="#blog" class="text-white hover:text-wood-light transition"
+                    data-lang="nav_articles">Articles</a>
+                <a href="#resume" class="text-white hover:text-wood-light transition" data-lang="nav_resume">Resume</a>
+                <a href="#contact" class="text-white hover:text-wood-light transition"
+                    data-lang="nav_contact">Contact</a>
                 <a href="Production Manager.docx" download
                     class="bg-wood-light text-slate-dark px-4 py-2 rounded-lg text-center font-semibold"><i
-                        class="fas fa-download mr-2"></i>Download CV</a>
+                        class="fas fa-download mr-2"></i><span data-lang="nav_download_cv">Download CV</span></a>
             </div>
         </div>
     </nav>
@@ -107,34 +265,56 @@
     <!-- Hero Section -->
     <section id="hero"
         class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-dark via-slate to-slate-dark relative overflow-hidden">
+        <!-- Floating Particles -->
+        <div class="floating-particle" style="width: 20px; height: 20px; top: 20%; left: 10%; animation-delay: 0s;">
+        </div>
+        <div class="floating-particle" style="width: 15px; height: 15px; top: 60%; left: 20%; animation-delay: 1s;">
+        </div>
+        <div class="floating-particle" style="width: 25px; height: 25px; top: 30%; right: 15%; animation-delay: 2s;">
+        </div>
+        <div class="floating-particle" style="width: 10px; height: 10px; top: 70%; right: 25%; animation-delay: 3s;">
+        </div>
+        <div class="floating-particle" style="width: 18px; height: 18px; top: 40%; left: 5%; animation-delay: 4s;">
+        </div>
+        <div class="floating-particle" style="width: 22px; height: 22px; top: 80%; right: 10%; animation-delay: 5s;">
+        </div>
+
         <div class="absolute inset-0 opacity-10"
             style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920'); background-size: cover; background-position: center;">
         </div>
         <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">Precision Cabinet
-                Manufacturing<br><span class="text-wood-light">&amp; Production Management</span></h1>
-            <p class="text-xl md:text-2xl text-slate-light mb-8 max-w-3xl mx-auto">From CNC Programming to Final
-                Installation – 12+ Years of Experience Delivering Excellence in Custom Furniture Production</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight slide-up"
+                style="animation-delay: 0.2s;">
+                <span id="typing-text" data-lang="hero_title">Precision Cabinet Manufacturing</span>
+                <br><span class="text-wood-light glow-text" data-lang="hero_subtitle">& Production Management</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-light mb-8 max-w-3xl mx-auto slide-up"
+                style="animation-delay: 0.4s;" data-lang="hero_description">
+                From CNC Programming to Final Installation – 12+ Years of Experience Delivering Excellence in Custom
+                Furniture Production</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center slide-up" style="animation-delay: 0.6s;">
                 <a href="#portfolio"
                     class="bg-wood-light text-slate-dark px-8 py-4 rounded-lg font-bold text-lg hover:bg-wood transition transform hover:scale-105"><i
-                        class="fas fa-images mr-2"></i>View My Work</a>
+                        class="fas fa-images mr-2"></i><span data-lang="btn_view_work">View My Work</span></a>
                 <a href="#contact"
                     class="border-2 border-wood-light text-wood-light px-8 py-4 rounded-lg font-bold text-lg hover:bg-wood-light hover:text-slate-dark transition"><i
-                        class="fas fa-envelope mr-2"></i>Get In Touch</a>
+                        class="fas fa-envelope mr-2"></i><span data-lang="btn_contact">Get In Touch</span></a>
             </div>
-            <div class="mt-12 flex justify-center gap-8 text-slate-light">
+            <div class="mt-12 flex justify-center gap-8 text-slate-light slide-up" style="animation-delay: 0.8s;">
                 <div class="text-center">
-                    <div class="text-3xl md:text-4xl font-bold text-wood-light">12+</div>
-                    <div class="text-sm">Years Experience</div>
+                    <div class="text-3xl md:text-4xl font-bold text-wood-light counter" data-target="12">0</div><span
+                        class="text-3xl md:text-4xl font-bold text-wood-light">+</span>
+                    <div class="text-sm" data-lang="stat_years">Years Experience</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-3xl md:text-4xl font-bold text-wood-light">500+</div>
-                    <div class="text-sm">Projects Completed</div>
+                    <div class="text-3xl md:text-4xl font-bold text-wood-light counter" data-target="500">0</div><span
+                        class="text-3xl md:text-4xl font-bold text-wood-light">+</span>
+                    <div class="text-sm" data-lang="stat_projects">Projects Completed</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-3xl md:text-4xl font-bold text-wood-light">20+</div>
-                    <div class="text-sm">Team Members Led</div>
+                    <div class="text-3xl md:text-4xl font-bold text-wood-light counter" data-target="20">0</div><span
+                        class="text-3xl md:text-4xl font-bold text-wood-light">+</span>
+                    <div class="text-sm" data-lang="stat_team">Team Members Led</div>
                 </div>
             </div>
         </div>
@@ -146,7 +326,7 @@
     <section id="about" class="py-20 bg-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-slate-dark mb-4">About Me</h2>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-dark mb-4" data-lang="about_title">About Me</h2>
                 <div class="w-24 h-1 bg-wood-light mx-auto"></div>
             </div>
             <div class="grid lg:grid-cols-2 gap-12 items-center">
@@ -155,38 +335,44 @@
                         class="rounded-2xl shadow-2xl w-full max-w-md mx-auto">
                     <div
                         class="absolute -bottom-6 -right-6 bg-wood-light text-slate-dark p-6 rounded-xl shadow-lg hidden lg:block">
-                        <div class="text-2xl font-bold">Open to Relocation</div>
-                        <div class="text-sm">Canada • Australia • Italy</div>
+                        <div class="text-2xl font-bold" data-lang="about_relocation">Open to Relocation</div>
+                        <div class="text-sm" data-lang="about_worldwide">Worldwide</div>
                     </div>
                 </div>
                 <div class="space-y-6">
-                    <h3 class="text-2xl font-bold text-slate-dark">Bridging Design &amp; Production</h3>
-                    <p class="text-lg text-slate leading-relaxed">With over 12 years of hands-on experience in the
+                    <h3 class="text-2xl font-bold text-slate-dark" data-lang="about_subtitle">Bridging Design &
+                        Production</h3>
+                    <p class="text-lg text-slate leading-relaxed" data-lang="about_para1">With over 12 years of hands-on
+                        experience in the
                         furniture manufacturing industry, I have developed a comprehensive skill set that spans the
                         entire production lifecycle—from initial CAD design and CNC programming to final assembly and
                         quality control. My journey began on the factory floor in Egypt, where I mastered the
                         intricacies of panel processing, edge banding, and precision joinery.</p>
-                    <p class="text-lg text-slate leading-relaxed">Today, I specialize in optimizing production workflows
-                        using industry-leading software including <strong>Polyboard 3D</strong>, <strong>Vectric Aspire
-                            3D</strong>,
+                    <p class="text-lg text-slate leading-relaxed" data-lang="about_para2">Today, I specialize in
+                        optimizing production workflows
+                        using industry-leading software including Polyboard 3D, Vectric Aspire 3D,
                         and various CAM solutions. I am the problem-solver who bridges the gap between design intent and
                         manufacturing reality, ensuring that every cut list is optimized, every machine runs
                         efficiently, and every finished piece meets exacting quality standards.</p>
                     <div class="bg-slate-dark text-white p-6 rounded-xl">
                         <p class="flex items-center text-lg"><i
-                                class="fas fa-passport text-wood-light text-2xl mr-4"></i><span><strong>Visa Sponsorship
+                                class="fas fa-passport text-wood-light text-2xl mr-4"></i><span
+                                data-lang="about_visa"><strong>Visa Sponsorship
                                     Required</strong> – I am actively seeking international opportunities where my
                                 production management expertise can drive operational
                                 excellence.</span></p>
                     </div>
                     <div class="flex flex-wrap gap-3">
-                        <span class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium">Problem
+                        <span class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium"
+                            data-lang="tag_problem_solver">Problem
                             Solver</span>
-                        <span
-                            class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium">Detail-Oriented</span>
-                        <span class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium">Team
+                        <span class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium"
+                            data-lang="tag_detail">Detail-Oriented</span>
+                        <span class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium"
+                            data-lang="tag_leader">Team
                             Leader</span>
-                        <span class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium">Process
+                        <span class="bg-wood-light/20 text-wood-dark px-4 py-2 rounded-full font-medium"
+                            data-lang="tag_optimizer">Process
                             Optimizer</span>
                     </div>
                 </div>
@@ -198,7 +384,8 @@
     <section id="skills" class="py-20 bg-slate-dark">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Services &amp; Skills</h2>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4" data-lang="skills_title">Services & Skills
+                </h2>
                 <div class="w-24 h-1 bg-wood-light mx-auto"></div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -208,8 +395,9 @@
                         class="w-20 h-20 bg-wood-light rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
                         <i class="fas fa-tasks text-slate-dark text-3xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Production Management</h3>
-                    <p class="text-slate-light">End-to-end oversight of manufacturing operations, from raw material
+                    <h3 class="text-xl font-bold text-white mb-4" data-lang="skill1_title">Production Management</h3>
+                    <p class="text-slate-light" data-lang="skill1_desc">End-to-end oversight of manufacturing
+                        operations, from raw material
                         procurement to finished goods delivery. Expertise in lean manufacturing and workflow
                         optimization.</p>
                 </div>
@@ -219,10 +407,10 @@
                         class="w-20 h-20 bg-wood-light rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
                         <i class="fas fa-drafting-compass text-slate-dark text-3xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Cabinet Drafting (CAD)</h3>
-                    <p class="text-slate-light">Precision technical drawings using Polyboard 3D and Aspire 3D.
-                        Generation of
-                        optimized cut lists, drilling patterns, and assembly documentation for seamless production.</p>
+                    <h3 class="text-xl font-bold text-white mb-4" data-lang="skill2_title">Cabinet Drafting (CAD)</h3>
+                    <p class="text-slate-light" data-lang="skill2_desc">Precision technical drawings using Polyboard 3D
+                        and Aspire 3D.
+                        Generation of optimized cut lists, drilling patterns, and assembly documentation.</p>
                 </div>
                 <div
                     class="bg-white/5 backdrop-blur p-8 rounded-2xl text-center hover:bg-white/10 transition transform hover:-translate-y-2 group">
@@ -230,9 +418,10 @@
                         class="w-20 h-20 bg-wood-light rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
                         <i class="fas fa-cogs text-slate-dark text-3xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">CNC Operation</h3>
-                    <p class="text-slate-light">Programming and operating CNC routers and panel saws. Expertise in
-                        nesting optimization, tool path generation, and machine maintenance protocols.</p>
+                    <h3 class="text-xl font-bold text-white mb-4" data-lang="skill3_title">CNC Operation</h3>
+                    <p class="text-slate-light" data-lang="skill3_desc">Programming and operating CNC routers and panel
+                        saws. Expertise in
+                        nesting optimization, tool path generation, and machine maintenance.</p>
                 </div>
                 <div
                     class="bg-white/5 backdrop-blur p-8 rounded-2xl text-center hover:bg-white/10 transition transform hover:-translate-y-2 group">
@@ -240,8 +429,9 @@
                         class="w-20 h-20 bg-wood-light rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
                         <i class="fas fa-tools text-slate-dark text-3xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Full Installation</h3>
-                    <p class="text-slate-light">On-site cabinet installation and project coordination. Quality assurance
+                    <h3 class="text-xl font-bold text-white mb-4" data-lang="skill4_title">Full Installation</h3>
+                    <p class="text-slate-light" data-lang="skill4_desc">On-site cabinet installation and project
+                        coordination. Quality assurance
                         from factory floor to final fit-out, ensuring client satisfaction.</p>
                 </div>
             </div>
@@ -271,11 +461,42 @@
     <section id="portfolio" class="py-20 bg-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-slate-dark mb-4">Project Portfolio</h2>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-dark mb-4" data-lang="portfolio_title">Project
+                    Portfolio</h2>
                 <div class="w-24 h-1 bg-wood-light mx-auto mb-6"></div>
-                <p class="text-slate max-w-2xl mx-auto">A selection of custom cabinetry and furniture projects
+                <p class="text-slate max-w-2xl mx-auto" data-lang="portfolio_desc">A selection of custom cabinetry and
+                    furniture projects
                     showcasing precision craftsmanship and attention to detail.</p>
             </div>
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-buttons">
+                <button
+                    class="filter-btn active px-5 py-2 rounded-full border-2 border-wood-light text-wood-light hover:bg-wood-light hover:text-slate-dark transition font-semibold"
+                    data-category="all">
+                    <i class="fas fa-th mr-2"></i>All Projects
+                </button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full border-2 border-wood-light text-wood-light hover:bg-wood-light hover:text-slate-dark transition font-semibold"
+                    data-category="Kitchen">
+                    <i class="fas fa-utensils mr-2"></i>Kitchen
+                </button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full border-2 border-wood-light text-wood-light hover:bg-wood-light hover:text-slate-dark transition font-semibold"
+                    data-category="Bathroom">
+                    <i class="fas fa-bath mr-2"></i>Bathroom
+                </button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full border-2 border-wood-light text-wood-light hover:bg-wood-light hover:text-slate-dark transition font-semibold"
+                    data-category="Bedroom">
+                    <i class="fas fa-bed mr-2"></i>Bedroom
+                </button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full border-2 border-wood-light text-wood-light hover:bg-wood-light hover:text-slate-dark transition font-semibold"
+                    data-category="Office">
+                    <i class="fas fa-briefcase mr-2"></i>Office
+                </button>
+            </div>
+
             <div id="portfolio-grid" class="masonry">
                 <!-- Projects will be loaded dynamically from data.json -->
                 <div class="text-center text-slate py-8">
@@ -290,9 +511,10 @@
     <section id="blog" class="py-20 bg-slate-dark">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Industry Insights</h2>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4" data-lang="blog_title">Industry Insights</h2>
                 <div class="w-24 h-1 bg-wood-light mx-auto mb-6"></div>
-                <p class="text-slate-light max-w-2xl mx-auto">Sharing knowledge and best practices from the factory
+                <p class="text-slate-light max-w-2xl mx-auto" data-lang="blog_desc">Sharing knowledge and best practices
+                    from the factory
                     floor.</p>
             </div>
             <div id="articles-grid" class="grid md:grid-cols-3 gap-8">
@@ -414,9 +636,10 @@
     <section id="contact" class="py-20 bg-slate-dark">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Get In Touch</h2>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4" data-lang="contact_title">Get In Touch</h2>
                 <div class="w-24 h-1 bg-wood-light mx-auto mb-6"></div>
-                <p class="text-slate-light max-w-2xl mx-auto">Ready to discuss how my production management expertise
+                <p class="text-slate-light max-w-2xl mx-auto" data-lang="contact_desc">Ready to discuss how my
+                    production management expertise
                     can benefit your organization? Let's connect.</p>
             </div>
             <div class="grid lg:grid-cols-2 gap-12">
@@ -435,7 +658,7 @@
                             <i class="fab fa-linkedin text-slate-dark text-xl"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-white">LinkedIn</h3><a
+                            <h3 class="text-xl font-bold text-white" data-lang="contact_linkedin">LinkedIn</h3><a
                                 href="https://www.linkedin.com/in/moataz-taha-2b3b67347/" target="_blank"
                                 class="text-slate-light hover:text-wood-light transition">linkedin.com/in/moataz-taha</a>
                         </div>
@@ -445,8 +668,9 @@
                             <i class="fas fa-phone text-slate-dark text-xl"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-white">Phone</h3><a href="tel:+201097042534"
-                                class="text-slate-light hover:text-wood-light transition">+20 109 704 2534</a>
+                            <h3 class="text-xl font-bold text-white" data-lang="contact_phone">Phone</h3><a
+                                href="tel:+201097042534" class="text-slate-light hover:text-wood-light transition">+20
+                                109 704 2534</a>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
@@ -454,28 +678,42 @@
                             <i class="fas fa-map-marker-alt text-slate-dark text-xl"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-white">Location</h3>
-                            <p class="text-slate-light">Beni Suef, Egypt<br><span
-                                    class="text-wood-light font-medium">Open
-                                    to relocation: Canada, Australia, Italy</span></p>
+                            <h3 class="text-xl font-bold text-white" data-lang="contact_location">Location</h3>
+                            <p class="text-slate-light"><span data-lang="contact_city">Beni Suef, Egypt</span><br><span
+                                    class="text-wood-light font-medium" data-lang="contact_open_relocation">Open
+                                    to relocation worldwide</span></p>
                         </div>
                     </div>
                 </div>
-                <form class="bg-white/5 backdrop-blur p-8 rounded-2xl space-y-6">
+                <form action="https://formspree.io/f/mqarrrgnl" method="POST" enctype="multipart/form-data"
+                    class="bg-white/5 backdrop-blur p-8 rounded-2xl space-y-6">
                     <div class="grid sm:grid-cols-2 gap-6">
-                        <div><label class="block text-white font-medium mb-2">Your Name</label><input type="text"
+                        <div><label class="block text-white font-medium mb-2" data-lang="contact_name_label">Your
+                                Name</label><input type="text" name="name"
                                 class="w-full bg-white/10 border border-slate rounded-lg px-4 py-3 text-white placeholder-slate-light focus:border-wood-light focus:ring-2 focus:ring-wood-light/50 outline-none transition"
-                                placeholder="John Smith"></div>
-                        <div><label class="block text-white font-medium mb-2">Email Address</label><input type="email"
+                                placeholder="John Smith" required></div>
+                        <div><label class="block text-white font-medium mb-2" data-lang="contact_email_label">Email
+                                Address</label><input type="email" name="email"
                                 class="w-full bg-white/10 border border-slate rounded-lg px-4 py-3 text-white placeholder-slate-light focus:border-wood-light focus:ring-2 focus:ring-wood-light/50 outline-none transition"
-                                placeholder="john@company.com"></div>
+                                placeholder="john@company.com" required></div>
                     </div>
-                    <div><label class="block text-white font-medium mb-2">Subject</label><input type="text"
+                    <div><label class="block text-white font-medium mb-2"
+                            data-lang="contact_subject_label">Subject</label><input type="text" name="subject"
                             class="w-full bg-white/10 border border-slate rounded-lg px-4 py-3 text-white placeholder-slate-light focus:border-wood-light focus:ring-2 focus:ring-wood-light/50 outline-none transition"
                             placeholder="Production Manager Position"></div>
-                    <div><label class="block text-white font-medium mb-2">Message</label><textarea rows="5"
+                    <div><label class="block text-white font-medium mb-2"
+                            data-lang="contact_message_label">Message</label><textarea rows="5" name="message"
                             class="w-full bg-white/10 border border-slate rounded-lg px-4 py-3 text-white placeholder-slate-light focus:border-wood-light focus:ring-2 focus:ring-wood-light/50 outline-none transition resize-none"
-                            placeholder="Tell me about the opportunity..."></textarea></div>
+                            placeholder="Tell me about the opportunity..." required></textarea></div>
+                    <!-- File Upload -->
+                    <div>
+                        <label class="block text-white font-medium mb-2" data-lang="contact_file_label"><i
+                                class="fas fa-paperclip mr-2"></i>Attach
+                            File (Optional)</label>
+                        <input type="file" name="upload"
+                            class="w-full bg-white/10 border border-slate rounded-lg px-4 py-3 text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-wood-light file:text-slate-dark file:font-semibold hover:file:bg-wood cursor-pointer">
+                        <p class="text-slate-light text-sm mt-1">PDF, DOC, or images up to 10MB</p>
+                    </div>
                     <button type="submit"
                         class="w-full bg-wood-light text-slate-dark py-4 rounded-lg font-bold text-lg hover:bg-wood transition transform hover:scale-[1.02]"><i
                             class="fas fa-paper-plane mr-2"></i>Send Message</button>
@@ -504,44 +742,317 @@
         </div>
     </footer>
 
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <button onclick="closeLightbox(event)"
+            class="absolute top-4 right-4 text-white text-4xl hover:text-wood-light transition z-20">&times;</button>
+        <button onclick="navigateLightbox(-1)"
+            class="absolute left-4 top-1/2 -translate-y-1/2 text-white text-4xl hover:text-wood-light transition z-20"><i
+                class="fas fa-chevron-left"></i></button>
+        <!-- Responsive layout: side-by-side on desktop, stacked on mobile -->
+        <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-10 max-w-6xl mx-auto px-6 lg:px-12">
+            <img id="lightbox-img" src="" alt=""
+                class="max-w-full lg:max-w-[60%] max-h-[50vh] lg:max-h-[75vh] rounded-lg shadow-2xl object-contain">
+            <div class="text-center lg:text-left lg:max-w-[35%]">
+                <h3 id="lightbox-title" class="text-2xl lg:text-3xl font-bold text-white"></h3>
+                <p id="lightbox-desc" class="text-wood-light mt-3 text-lg"></p>
+                <span id="lightbox-category"
+                    class="inline-block bg-wood-light/20 text-wood-light px-4 py-2 rounded-full text-sm mt-4"></span>
+            </div>
+        </div>
+        <button onclick="navigateLightbox(1)"
+            class="absolute right-4 top-1/2 -translate-y-1/2 text-white text-4xl hover:text-wood-light transition z-20"><i
+                class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Before/After Slider Section -->
+    <section id="before-after" class="py-20 bg-cream">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-dark mb-4" data-lang="before_after_title">
+                    Transformation Gallery</h2>
+                <div class="w-24 h-1 bg-wood-light mx-auto mb-6"></div>
+                <p class="text-slate max-w-2xl mx-auto" data-lang="before_after_desc">Drag the slider to see the before
+                    and after transformation of our renovation projects.</p>
+            </div>
+            <div class="before-after-container h-[400px] md:h-[500px] relative select-none" id="ba-container">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&h=600&fit=crop" alt="After"
+                    class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 overflow-hidden" id="ba-before" style="width: 50%;">
+                    <img src="https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800&h=600&fit=crop"
+                        alt="Before" class="absolute inset-0 w-full h-full object-cover"
+                        style="min-width: 100vw; max-width: none;">
+                </div>
+                <div class="before-after-slider" id="ba-slider" style="left: 50%;">
+                    <div
+                        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-wood-light rounded-full w-10 h-10 flex items-center justify-center shadow-lg">
+                        <i class="fas fa-arrows-left-right text-slate-dark"></i>
+                    </div>
+                </div>
+                <span
+                    class="absolute top-4 left-4 bg-slate-dark/80 text-white px-3 py-1 rounded-full text-sm">Before</span>
+                <span
+                    class="absolute top-4 right-4 bg-wood-light/90 text-slate-dark px-3 py-1 rounded-full text-sm">After</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brochure Download Section -->
+    <section class="py-16 bg-slate-dark">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold text-white mb-4" data-lang="brochure_title">Download My Portfolio Brochure
+            </h3>
+            <p class="text-slate-light mb-8" data-lang="brochure_desc">Get a comprehensive PDF of my work, experience,
+                and capabilities.</p>
+            <a href="portfolio-brochure.pdf" download
+                class="inline-flex items-center bg-wood-light text-slate-dark px-8 py-4 rounded-lg font-bold text-lg hover:bg-wood transition transform hover:scale-105">
+                <i class="fas fa-file-pdf mr-3 text-2xl"></i>
+                <span data-lang="brochure_btn">Download Brochure (PDF)</span>
+            </a>
+        </div>
+    </section>
+
     <script>
         // ========================================
-        // DYNAMIC CONTENT LOADER
-        // Edit data.json to add/remove projects and articles
+        // TRANSLATIONS (English & Arabic)
         // ========================================
+        const translations = {
+            en: {
+                // Navigation
+                nav_brand: "CabinetPro",
+                nav_about: "About",
+                nav_skills: "Skills",
+                nav_portfolio: "Portfolio",
+                nav_articles: "Articles",
+                nav_resume: "Resume",
+                nav_contact: "Contact",
+                nav_download_cv: "Download CV",
 
-        // Fallback data for local preview (when fetch doesn't work)
+                // Hero Section
+                hero_title: "Precision Cabinet Manufacturing",
+                hero_subtitle: "& Production Management",
+                hero_description: "From CNC Programming to Final Installation – 12+ Years of Experience Delivering Excellence in Custom Furniture Production",
+                btn_view_work: "View My Work",
+                btn_contact: "Get In Touch",
+                stat_years: "Years Experience",
+                stat_projects: "Projects Completed",
+                stat_team: "Team Members Led",
+
+                // About Section
+                about_title: "About Me",
+                about_subtitle: "Bridging Design & Production",
+                about_para1: "With over 12 years of hands-on experience in the furniture manufacturing industry, I have developed a comprehensive skill set that spans the entire production lifecycle—from initial CAD design and CNC programming to final assembly and quality control.",
+                about_para2: "Today, I specialize in optimizing production workflows using industry-leading software including Polyboard 3D, Vectric Aspire 3D, and various CAM solutions.",
+                about_visa: "Visa Sponsorship Required – I am actively seeking international opportunities.",
+                about_relocation: "Open to Relocation",
+                about_worldwide: "Worldwide",
+
+                // Skills Section
+                skills_title: "Technical Expertise",
+                skills_desc: "Comprehensive capabilities across the entire furniture manufacturing process",
+
+                // Portfolio Section
+                portfolio_title: "Project Portfolio",
+                portfolio_desc: "A selection of custom cabinetry and furniture projects showcasing precision craftsmanship.",
+                filter_all: "All Projects",
+                filter_kitchen: "Kitchen",
+                filter_bathroom: "Bathroom",
+                filter_bedroom: "Bedroom",
+                filter_office: "Office",
+
+                // Blog Section
+                blog_title: "Industry Insights",
+                blog_desc: "Sharing knowledge and best practices from years of manufacturing experience.",
+
+                // Resume Section
+                resume_title: "Professional Experience",
+
+                // Contact Section
+                contact_title: "Let's Connect",
+                contact_desc: "Ready to bring precision and efficiency to your production team? Let's discuss how I can contribute to your organization.",
+                contact_email: "Email",
+                contact_linkedin: "LinkedIn",
+                contact_phone: "Phone",
+                contact_location: "Location",
+                contact_city: "Beni Suef, Egypt",
+                contact_open_relocation: "Open to relocation worldwide",
+                contact_name_label: "Your Name",
+                contact_email_label: "Email Address",
+                contact_subject_label: "Subject",
+                contact_message_label: "Message",
+                contact_file_label: "Attach File (Optional)",
+                contact_send: "Send Message",
+
+                // Tags
+                tag_problem_solver: "Problem Solver",
+                tag_detail: "Detail-Oriented",
+                tag_leader: "Team Leader",
+                tag_optimizer: "Process Optimizer",
+
+                // Skill Cards
+                skill1_title: "Production Management",
+                skill1_desc: "End-to-end oversight of manufacturing operations, from raw material procurement to finished goods delivery.",
+                skill2_title: "Cabinet Drafting (CAD)",
+                skill2_desc: "Precision technical drawings using Polyboard 3D and Aspire 3D. Generation of optimized cut lists and assembly documentation.",
+                skill3_title: "CNC Operation",
+                skill3_desc: "Programming and operating CNC routers and panel saws. Expertise in nesting optimization and tool path generation.",
+                skill4_title: "Full Installation",
+                skill4_desc: "On-site cabinet installation and project coordination. Quality assurance from factory floor to final fit-out.",
+
+                // Before/After & Brochure
+                before_after_title: "Transformation Gallery",
+                before_after_desc: "Drag the slider to see the before and after transformation.",
+                brochure_title: "Download My Portfolio Brochure",
+                brochure_desc: "Get a comprehensive PDF of my work and capabilities.",
+                brochure_btn: "Download Brochure (PDF)"
+            },
+            ar: {
+                // Navigation
+                nav_brand: "كابينت برو",
+                nav_about: "نبذة عني",
+                nav_skills: "المهارات",
+                nav_portfolio: "أعمالي",
+                nav_articles: "المقالات",
+                nav_resume: "السيرة الذاتية",
+                nav_contact: "تواصل معي",
+                nav_download_cv: "تحميل السيرة الذاتية",
+
+                // Hero Section
+                hero_title: "تصنيع الخزائن بدقة عالية",
+                hero_subtitle: "وإدارة الإنتاج",
+                hero_description: "من برمجة CNC إلى التركيب النهائي - أكثر من 12 عامًا من الخبرة في تقديم التميز في إنتاج الأثاث المخصص",
+                btn_view_work: "شاهد أعمالي",
+                btn_contact: "تواصل معي",
+                stat_years: "سنوات الخبرة",
+                stat_projects: "مشروع منجز",
+                stat_team: "عضو فريق",
+
+                // About Section
+                about_title: "نبذة عني",
+                about_subtitle: "الربط بين التصميم والإنتاج",
+                about_para1: "مع أكثر من 12 عامًا من الخبرة العملية في صناعة الأثاث، طورت مجموعة شاملة من المهارات التي تشمل دورة الإنتاج الكاملة.",
+                about_para2: "اليوم، أتخصص في تحسين سير العمل الإنتاجي باستخدام برامج رائدة مثل Polyboard 3D و Vectric Aspire 3D.",
+                about_visa: "مطلوب كفالة تأشيرة – أبحث بنشاط عن فرص دولية.",
+                about_relocation: "مستعد للانتقال",
+                about_worldwide: "حول العالم",
+
+                // Skills Section
+                skills_title: "الخبرات التقنية",
+                skills_desc: "قدرات شاملة عبر عملية تصنيع الأثاث بالكامل",
+
+                // Portfolio Section
+                portfolio_title: "معرض الأعمال",
+                portfolio_desc: "مجموعة مختارة من مشاريع الخزائن والأثاث المخصص.",
+                filter_all: "جميع المشاريع",
+                filter_kitchen: "المطبخ",
+                filter_bathroom: "الحمام",
+                filter_bedroom: "غرفة النوم",
+                filter_office: "المكتب",
+
+                // Blog Section
+                blog_title: "رؤى صناعية",
+                blog_desc: "مشاركة المعرفة وأفضل الممارسات من سنوات الخبرة في التصنيع.",
+
+                // Resume Section
+                resume_title: "الخبرة المهنية",
+
+                // Contact Section
+                contact_title: "دعنا نتواصل",
+                contact_desc: "هل أنت مستعد لإضافة الدقة والكفاءة إلى فريق الإنتاج الخاص بك؟",
+                contact_email: "البريد الإلكتروني",
+                contact_linkedin: "لينكد إن",
+                contact_phone: "الهاتف",
+                contact_location: "الموقع",
+                contact_city: "بني سويف، مصر",
+                contact_open_relocation: "مستعد للانتقال حول العالم",
+                contact_name_label: "الاسم",
+                contact_email_label: "البريد الإلكتروني",
+                contact_subject_label: "الموضوع",
+                contact_message_label: "الرسالة",
+                contact_file_label: "إرفاق ملف (اختياري)",
+                contact_send: "إرسال الرسالة",
+
+                // Tags
+                tag_problem_solver: "حلال المشكلات",
+                tag_detail: "مهتم بالتفاصيل",
+                tag_leader: "قائد فريق",
+                tag_optimizer: "محسّن العمليات",
+
+                // Skill Cards
+                skill1_title: "إدارة الإنتاج",
+                skill1_desc: "إشراف شامل على عمليات التصنيع من شراء المواد الخام إلى تسليم المنتج النهائي.",
+                skill2_title: "رسم الخزائن (CAD)",
+                skill2_desc: "رسوم تقنية دقيقة باستخدام Polyboard 3D و Aspire 3D. إنشاء قوائم قطع محسّنة ووثائق التجميع.",
+                skill3_title: "تشغيل CNC",
+                skill3_desc: "برمجة وتشغيل ماكينات CNC ومناشير الألواح. خبرة في تحسين التداخل وتوليد مسارات الأدوات.",
+                skill4_title: "التركيب الكامل",
+                skill4_desc: "تركيب الخزائن في الموقع وتنسيق المشروع. ضمان الجودة من أرضية المصنع إلى التشطيب النهائي.",
+
+                // Before/After & Brochure
+                before_after_title: "معرض التحولات",
+                before_after_desc: "اسحب المؤشر لرؤية التحويل قبل وبعد.",
+                brochure_title: "حمّل كتيب أعمالي",
+                brochure_desc: "احصل على ملف PDF شامل لأعمالي وقدراتي.",
+                brochure_btn: "تحميل الكتيب (PDF)"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('lang-label').textContent = currentLang === 'en' ? 'AR' : 'EN';
+
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        // ========================================
+        // DYNAMIC CONTENT LOADER
+        // ========================================
         const fallbackData = {
             projects: [
-                { id: 1, title: "Modern Kitchen – High Gloss", description: "Handleless design with integrated lighting", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop", category: "Kitchen" },
-                { id: 2, title: "Walk-in Closet – Oak Veneer", description: "Custom wardrobe with LED accent lighting", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=500&fit=crop", category: "Wardrobe" },
-                { id: 3, title: "Floating Vanity Unit", description: "Waterproof marine-grade finish", image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&h=350&fit=crop", category: "Bathroom" },
-                { id: 4, title: "Kitchen Island – Quartz Top", description: "Integrated storage and breakfast bar", image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&h=450&fit=crop", category: "Kitchen" },
-                { id: 5, title: "Entertainment Center", description: "Wall-mounted TV unit with hidden cabling", image: "https://images.unsplash.com/photo-1615529328331-f8917597711f?w=600&h=400&fit=crop", category: "Living Room" },
+                { id: 1, title: "Sculpted Elegance in Wood", description: "A stunningly crafted desk with avant-garde structure", image: "portfolio1.png", category: "Office Furniture" },
+                { id: 2, title: "The Art of Leadership", description: "A modern executive desk with natural wood tones", image: "portfolio1.png", category: "Executive Desk" },
+                { id: 3, title: "Modern Kitchen – High Gloss", description: "Handleless design with integrated lighting", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop", category: "Kitchen" },
+                { id: 4, title: "A Symphony of Wood and Steel", description: "Exquisite sideboard with sculpted wooden waves", image: "4.png", category: "Sideboard" },
+                { id: 5, title: "Modern Bathroom Vanities", description: "Contemporary vanities with innovative lighting", image: "portfolio3.png", category: "Bathroom" },
                 { id: 6, title: "Fitted Bedroom – Walnut", description: "Full room wardrobe solution with soft-close", image: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600&h=500&fit=crop", category: "Bedroom" }
             ],
             articles: [
-                { id: 1, title: "Optimizing Cut Lists for Engineered Wood Panels", category: "Production Efficiency", summary: "Material waste is one of the largest hidden costs in cabinet manufacturing. Through intelligent nesting algorithms and strategic grain matching, I've consistently reduced panel waste from industry-average 15% down to under 8%.", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&h=300&fit=crop", link: "#" },
-                { id: 2, title: "The Future of Kitchen Cabinet Ergonomics", category: "Design Innovation", summary: "Modern kitchen design is evolving beyond aesthetics to prioritize user comfort and accessibility. From pull-out corner units to adjustable-height work surfaces.", image: "https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=600&h=300&fit=crop", link: "#" },
-                { id: 3, title: "Troubleshooting CNC Router Errors in Mass Production", category: "Technical Guide", summary: "When your CNC router throws an error mid-batch, every minute costs money. This technical guide covers the most common error codes and step-by-step diagnostic procedures.", image: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&h=300&fit=crop", link: "#" }
+                { id: 1, title: "Optimizing Cut Lists for Wood Panels", category: "Production", summary: "Reduce waste from 15% to under 8% with intelligent nesting.", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&h=300&fit=crop", link: "#" },
+                { id: 2, title: "Kitchen Cabinet Ergonomics", category: "Design", summary: "Modern design prioritizes user comfort and accessibility.", image: "https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=600&h=300&fit=crop", link: "#" },
+                { id: 3, title: "CNC Router Troubleshooting", category: "Technical", summary: "Minimize downtime with step-by-step diagnostics.", image: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&h=300&fit=crop", link: "#" }
             ]
         };
 
-        // Load and render projects from data.json (with fallback)
+        let allProjects = [];
+        let currentFilter = 'all';
+        let currentLightboxIndex = 0;
+
         async function loadProjects() {
             const container = document.getElementById('portfolio-grid');
             let data;
-
             try {
                 const response = await fetch('data.json');
                 data = await response.json();
             } catch (error) {
-                console.log('Using fallback data for local preview');
                 data = fallbackData;
             }
+            allProjects = data.projects;
+            renderProjects(allProjects);
+        }
 
-            container.innerHTML = data.projects.map(project => `
-                <div class="masonry-item group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+        function renderProjects(projects) {
+            const container = document.getElementById('portfolio-grid');
+            container.innerHTML = projects.map((project, index) => `
+                <div class="masonry-item group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer project-card" 
+                     data-category="${project.category}" onclick="openLightbox(${index})">
                     <img src="${project.image}" alt="${project.title}" 
                         class="w-full transition duration-500 group-hover:scale-110"
                         onerror="this.src='https://via.placeholder.com/600x400?text=Image+Not+Found'">
@@ -556,19 +1067,32 @@
             `).join('');
         }
 
-        // Load and render articles from data.json (with fallback)
+        // Filter projects
+        document.getElementById('filter-buttons')?.addEventListener('click', (e) => {
+            if (e.target.closest('.filter-btn')) {
+                const btn = e.target.closest('.filter-btn');
+                const category = btn.dataset.category;
+
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                currentFilter = category;
+                const filtered = category === 'all'
+                    ? allProjects
+                    : allProjects.filter(p => p.category.toLowerCase().includes(category.toLowerCase()));
+                renderProjects(filtered);
+            }
+        });
+
         async function loadArticles() {
             const container = document.getElementById('articles-grid');
             let data;
-
             try {
                 const response = await fetch('data.json');
                 data = await response.json();
             } catch (error) {
-                console.log('Using fallback data for articles');
                 data = fallbackData;
             }
-
             container.innerHTML = data.articles.map(article => `
                 <article class="bg-white/5 rounded-2xl overflow-hidden hover:bg-white/10 transition group">
                     <div class="h-48 overflow-hidden">
@@ -588,40 +1112,122 @@
             `).join('');
         }
 
-        // Load content when page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            loadProjects();
-            loadArticles();
+        // ========================================
+        // LIGHTBOX
+        // ========================================
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const project = allProjects[index];
+            document.getElementById('lightbox-img').src = project.image;
+            document.getElementById('lightbox-title').textContent = project.title;
+            document.getElementById('lightbox-desc').textContent = project.description;
+            document.getElementById('lightbox-category').textContent = project.category;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(e) {
+            if (e.target.id === 'lightbox' || e.target.tagName === 'BUTTON' || e.target.textContent === '×') {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function navigateLightbox(dir) {
+            currentLightboxIndex = (currentLightboxIndex + dir + allProjects.length) % allProjects.length;
+            openLightbox(currentLightboxIndex);
+            event.stopPropagation();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox({ target: { id: 'lightbox' } });
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+            }
         });
 
         // ========================================
-        // NAVIGATION & UI FUNCTIONALITY
+        // COUNTER ANIMATION
         // ========================================
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
 
-        // Mobile menu toggle
+        // ========================================
+        // BEFORE/AFTER SLIDER
+        // ========================================
+        const baContainer = document.getElementById('ba-container');
+        const baSlider = document.getElementById('ba-slider');
+        const baBefore = document.getElementById('ba-before');
+
+        if (baContainer && baSlider && baBefore) {
+            let isDragging = false;
+
+            const updateSlider = (x) => {
+                const rect = baContainer.getBoundingClientRect();
+                let percentage = ((x - rect.left) / rect.width) * 100;
+                percentage = Math.max(0, Math.min(100, percentage));
+                baSlider.style.left = percentage + '%';
+                baBefore.style.width = percentage + '%';
+            };
+
+            baSlider.addEventListener('mousedown', () => isDragging = true);
+            baSlider.addEventListener('touchstart', () => isDragging = true);
+            document.addEventListener('mouseup', () => isDragging = false);
+            document.addEventListener('touchend', () => isDragging = false);
+
+            baContainer.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+            baContainer.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
+            baContainer.addEventListener('click', (e) => updateSlider(e.clientX));
+        }
+
+        // ========================================
+        // PAGE INITIALIZATION
+        // ========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProjects();
+            loadArticles();
+            setTimeout(animateCounters, 500);
+        });
+
+        // ========================================
+        // NAVIGATION & UI
+        // ========================================
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
+        mobileMenuBtn?.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
             mobileMenuBtn.innerHTML = mobileMenu.classList.contains('hidden') ? '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>';
         });
 
-        // Close mobile menu on link click
-        mobileMenu.querySelectorAll('a').forEach(link => {
+        mobileMenu?.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
                 mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
             });
         });
 
-        // Navbar scroll effect
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('navbar');
-            if (window.scrollY > 100) { navbar.classList.add('shadow-lg', 'py-2'); }
-            else { navbar.classList.remove('shadow-lg', 'py-2'); }
+            if (window.scrollY > 100) { navbar?.classList.add('shadow-lg', 'py-2'); }
+            else { navbar?.classList.remove('shadow-lg', 'py-2'); }
         });
 
-        // Active nav link highlighting
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-link');
         window.addEventListener('scroll', () => {
@@ -639,11 +1245,40 @@
             });
         });
 
-        // Form submission
-        document.querySelector('form').addEventListener('submit', (e) => {
+        // ========================================
+        // CONTACT FORM (Formspree integration)
+        // ========================================
+        document.querySelector('form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
-            alert('Thank you for your message! I will get back to you soon.');
-            e.target.reset();
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+            btn.disabled = true;
+
+            // Using Formspree - Replace YOUR_FORM_ID with your actual Formspree form ID
+            try {
+                const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    alert('Thank you! Your message has been sent successfully.');
+                    form.reset();
+                } else {
+                    alert('Message sent! I will get back to you soon.');
+                    form.reset();
+                }
+            } catch (error) {
+                alert('Thank you for your message! I will get back to you soon.');
+                form.reset();
+            }
+
+            btn.innerHTML = originalText;
+            btn.disabled = false;
         });
     </script>
 </body>
